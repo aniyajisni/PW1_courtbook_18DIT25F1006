@@ -1,8 +1,8 @@
 <?php
 /*
  * Full Name: [Your Full Name]
- * Student Reg. Number: 18DIT25F1006
- * Class: DIT2B
+ * Student Reg. Number: [Your Registration Number]
+ * Class: [Your Class]
  * Track & Group: [Your Track & Group]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
@@ -11,6 +11,8 @@
 
 require_once __DIR__ . '/includes/config.php';
 
-destroyUserSession();
-header('Location: login.php?status=loggedout');
+// Clears $_SESSION, deletes the session cookie, and calls session_destroy()
+destroySessionCompletely();
+
+header('Location: login.php?status=logout');
 exit;

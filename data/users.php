@@ -1,32 +1,39 @@
 <?php
 /*
  * Full Name: [Your Full Name]
- * Student Reg. Number: 18DIT25F1006
- * Class: DIT2B
+ * Student Reg. Number: [Your Registration Number]
+ * Class: [Your Class]
  * Track & Group: [Your Track & Group]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
  */
 
-// Password hashes generated via password_hash(..., PASSWORD_DEFAULT)
-return [
-    [
-        'id' => 'U01',
-        'name' => 'Ali Ahmad',
-        'email' => 'ali.ahmad@courtbook.edu.my',
-        'passwordHash' => '$2y$12$jhx5NcRnkJLqUliKXnc3kuISKRme.pGjwnGok.LAK2U1ZOEfML1Om',
-    ],
-    [
-        'id' => 'U02',
-        'name' => 'Siti Nur',
-        'email' => 'siti.nur@courtbook.edu.my',
-        'passwordHash' => '$2y$12$UOp27Cc8.I48i9VyXRbggO1.zPU0h7wK0RVdnsnlb3Gus3GT3TgjS',
-    ],
-    [
-        'id' => 'U03',
-        'name' => 'Rajan Kumar',
-        'email' => 'rajan.kumar@courtbook.edu.my',
-        'passwordHash' => '$2y$12$7c1xSX3.ZQWdEt9RLLtpLOYuypoV/5wSFdT8onGjzCxmqGF2PUlNu',
-    ],
-];
+function getUsers(): array
+{
+    return [
+        [
+            'name'         => 'Aiman Hakim',
+            'regNo'        => '18DDT24F1001',
+            'email'        => 'student1@courtbook.test',
+            // Hash generated via password_hash('CourtPass101!', PASSWORD_DEFAULT)
+            'passwordHash' => 'PASTE_HASH_FOR_ACCOUNT_1',
+        ],
+        [
+            'name'         => 'Nurul Izzah',
+            'regNo'        => '18DDT24F1002',
+            'email'        => 'student2@courtbook.test',
+            // Hash generated via password_hash('CourtPass202!', PASSWORD_DEFAULT)
+            'passwordHash' => 'PASTE_HASH_FOR_ACCOUNT_2',
+        ],
+        [
+            'name'         => 'Danish Irfan',
+            'regNo'        => '18DDT24F1003',
+            'email'        => 'student3@courtbook.test',
+            // Hash generated via password_hash('CourtPass303!', PASSWORD_DEFAULT)
+            'passwordHash' => 'PASTE_HASH_FOR_ACCOUNT_3',
+        ],
+    ];
+}
+
+$users = getUsers();

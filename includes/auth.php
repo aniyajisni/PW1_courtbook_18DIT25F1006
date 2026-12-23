@@ -1,8 +1,8 @@
 <?php
 /*
  * Full Name: [Your Full Name]
- * Student Reg. Number: 18DIT25F1006
- * Class: DIT2B
+ * Student Reg. Number: [Your Registration Number]
+ * Class: [Your Class]
  * Track & Group: [Your Track & Group]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
@@ -11,15 +11,16 @@
 
 require_once __DIR__ . '/config.php';
 
-if (!isUserLoggedIn()) {
-    header('Location: login.php');
+if (!isset($_SESSION['user']) || !is_array($_SESSION['user']) || empty($_SESSION['user']['email'])) {
+    header('Location: login.php?status=auth');
     exit;
 }
 
-if (isset($_SESSION['lastActivity']) && (time() - (int) $_SESSION['lastActivity']) > SESSION_TIMEOUT) {
-    destroyUserSession();
+$now = time();
+if (isset($_SESSION['lastActivity']) && ($now - (int) $_SESSION['lastActivity']) > SESSION_TIMEOUT_SECONDS) {
+    destroySessionCompletely();
     header('Location: login.php?status=timeout');
     exit;
 }
 
-$_SESSION['lastActivity'] = time();
+$_SESSION['lastActivity'] = $now;
