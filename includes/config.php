@@ -1,9 +1,9 @@
 <?php
 /*
- * Full Name: NUR ANIYA BT JISNI
+ * Full Name: [Your Full Name]
  * Student Reg. Number: 18DIT25F1006
- * Class: DIT4B 
- * Track & Group: SW4_G1
+ * Class: DIT2B
+ * Track & Group: [Your Track & Group]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
@@ -21,7 +21,7 @@ define('COOKIE_LIFETIME_SECONDS', 30 * 24 * 60 * 60); // 30 hari
 
 function isHttpsRequest(): bool
 {
-    return isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on';
+    return !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 }
 
 function escapeOutput(string $value): string

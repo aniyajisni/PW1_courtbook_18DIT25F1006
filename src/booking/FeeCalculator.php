@@ -1,9 +1,9 @@
 <?php
 /*
- * Full Name: NUR ANIYA BT JISNI
+ * Full Name: [Your Full Name]
  * Student Reg. Number: 18DIT25F1006
- * Class: DIT4B 
- * Track & Group: SW4_G1
+ * Class: DIT2B
+ * Track & Group: [Your Track & Group]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
@@ -45,7 +45,7 @@ class FeeCalculator
         }
 
         if (preg_match('/^(0[8-9]|1[0-9]|2[0-1]):00$/', $startTime) !== 1) {
-            throw new InvalidArgumentException("Invalid start time: {$startTime}. Must be on the hour between 08:00 and 21:00.");
+            throw new InvalidArgumentException("Invalid start time: {$startTime}. Must be on the full hour between 08:00 and 21:00.");
         }
 
         $startHour = (int) substr($startTime, 0, 2);

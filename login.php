@@ -1,9 +1,9 @@
 <?php
 /*
- * Full Name: NUR ANIYA BT JISNI
+ * Full Name: [Your Full Name]
  * Student Reg. Number: 18DIT25F1006
- * Class: DIT4B 
- * Track & Group: SW4_G1
+ * Class: DIT2B
+ * Track & Group: [Your Track & Group]
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
@@ -24,7 +24,7 @@ $statusMessage = '';
 $statusClass = 'info';
 
 if ($statusParam === 'timeout') {
-    $statusMessage = 'Your session has expired due to 10 minutes of inactivity. Please log in again.';
+    $statusMessage = 'Your session has expired after 10 minutes of inactivity. Please sign in again.';
     $statusClass = 'warning';
 } elseif ($statusParam === 'loggedout') {
     $statusMessage = 'You have been logged out securely.';
@@ -85,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$isLockedOut) {
             $_SESSION['lockoutUntil'] = time() + LOCKOUT_SECONDS;
             $isLockedOut = true;
             $remainingSeconds = LOCKOUT_SECONDS;
-            logError('Login lockout triggered after 3 failed attempts.');
+            logError('Login lockout triggered after 3 consecutive failed attempts.');
         } else {
             $attemptsLeft = MAX_LOGIN_ATTEMPTS - $attempts;
             $errorMessage = "Invalid email address or password. ({$attemptsLeft} attempt(s) remaining before temporary lockout.)";
@@ -100,64 +100,81 @@ $remainingSecs = $remainingSeconds % 60;
 require_once __DIR__ . '/includes/header.php';
 ?>
 
-<div class="row justify-content-center">
-    <div class="col-md-6 col-lg-5">
-        <div class="card shadow-sm">
-            <div class="card-header bg-primary text-white">
-                <h1 class="h5 mb-0">Student Login</h1>
-            </div>
-            <div class="card-body p-4">
+<div class="row justify-content-center align-items-center py-lg-4">
+    <div class="col-md-7 col-lg-5 col-xl-4">
+        <div class="card border-0 border-top border-4 border-primary shadow-sm rounded-4">
+            <div class="card-body p-4 p-lg-5">
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center bg-primary bg-opacity-10 text-primary rounded-4 p-3 mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                    </div>
+                    <h1 class="h4 fw-bold text-dark mb-1">Student Login</h1>
+                    <p class="text-muted small mb-0">Sign in to book courts and manage your cart</p>
+                </div>
+
                 <?php if ($statusMessage !== ''): ?>
-                    <div class="alert alert-<?= escapeOutput($statusClass) ?>">
+                    <div class="alert alert-<?= escapeOutput($statusClass) ?> border-0 border-start border-4 border-<?= escapeOutput($statusClass) ?> rounded-3 small">
                         <?= escapeOutput($statusMessage) ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if ($isLockedOut): ?>
-                    <div class="alert alert-danger" id="lockoutAlert">
-                        <strong>Login temporarily blocked.</strong><br>
-                        Too many consecutive failed login attempts. Please wait
-                        <span id="countdownTimer" class="fw-bold">
+                    <div class="alert alert-danger border-0 border-start border-4 border-danger rounded-3 small" id="lockoutAlert">
+                        <div class="fw-bold mb-1">Login Temporarily Blocked</div>
+                        <p class="mb-2">Too many consecutive failed login attempts. Please wait before trying again:</p>
+                        <div class="bg-white text-danger border border-danger border-opacity-25 rounded-3 text-center py-2 fw-bold fs-6" id="countdownTimer">
                             <?= $remainingMinutes ?> minute(s) <?= $remainingSecs ?> second(s)
-                        </span>
-                        before trying again.
+                        </div>
                     </div>
                 <?php elseif ($errorMessage !== ''): ?>
-                    <div class="alert alert-danger">
+                    <div class="alert alert-danger border-0 border-start border-4 border-danger rounded-3 small">
                         <?= escapeOutput($errorMessage) ?>
                     </div>
                 <?php endif; ?>
 
                 <form method="post" action="login.php" novalidate>
                     <input type="hidden" name="csrfToken" value="<?= escapeOutput($csrfToken) ?>">
+
                     <div class="mb-3">
-                        <label for="email" class="form-label">Email Address</label>
+                        <label for="email" class="form-label fw-semibold small">Email Address</label>
                         <input
                             type="email"
                             id="email"
                             name="email"
-                            class="form-control"
+                            class="form-control form-control-lg rounded-3 fs-6"
                             value="<?= escapeOutput($enteredEmail) ?>"
                             placeholder="student@courtbook.edu.my"
+                            autocomplete="email"
                             <?= $isLockedOut ? 'disabled' : 'required' ?>
                         >
                     </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
+
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-semibold small">Password</label>
                         <input
                             type="password"
                             id="password"
                             name="password"
-                            class="form-control"
+                            class="form-control form-control-lg rounded-3 fs-6"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
                             <?= $isLockedOut ? 'disabled' : 'required' ?>
                         >
                     </div>
+
                     <div class="d-grid">
-                        <button type="submit" class="btn btn-primary" <?= $isLockedOut ? 'disabled' : '' ?>>
+                        <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-semibold fs-6" <?= $isLockedOut ? 'disabled' : '' ?>>
                             Sign In
                         </button>
                     </div>
                 </form>
+
+                <div class="text-center border-top mt-4 pt-3">
+                    <span class="text-muted small">Test accounts are documented in <code>README.md</code>.</span>
+                </div>
             </div>
         </div>
     </div>
