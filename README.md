@@ -16,6 +16,4 @@ Simple PHP & Bootstrap 5 court booking web application for the Polytechnic Sport
 | 3 | Danish Irfan | `student3@courtbook.test` | `CourtPass303!` |
 
 ## Setup
-1. Place this folder inside `htdocs/` (XAMPP) or `www/` (Laragon).
-2. Start Apache (PHP 8+).
-3. Visit `http://localhost/PW1_courtbook_18DIT25F1006/index.php`.
+1. Visit `http://localhost/PW1_courtbook_18DIT25F1006/index.php`.
