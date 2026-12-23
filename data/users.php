@@ -17,21 +17,21 @@ function getUsers(): array
             'regNo'        => '18DDT24F1001',
             'email'        => 'student1@courtbook.test',
             // Hash generated via password_hash('CourtPass101!', PASSWORD_DEFAULT)
-            'passwordHash' => 'PASTE_HASH_FOR_ACCOUNT_1',
+            'passwordHash' => '$2y$12$9ZTGrP745g3oVg.YnfT6kOSoNIlrg2Z5So.SYYKHVUN7aC8.l.iNe',
         ],
         [
             'name'         => 'Nurul Izzah',
             'regNo'        => '18DDT24F1002',
             'email'        => 'student2@courtbook.test',
             // Hash generated via password_hash('CourtPass202!', PASSWORD_DEFAULT)
-            'passwordHash' => 'PASTE_HASH_FOR_ACCOUNT_2',
+            'passwordHash' => '$2y$12$uRq30zyfVRvo1/4fogMt..OGDFdch2vassNZZFowu.DqwSmO/tqTi',
         ],
         [
             'name'         => 'Danish Irfan',
             'regNo'        => '18DDT24F1003',
             'email'        => 'student3@courtbook.test',
             // Hash generated via password_hash('CourtPass303!', PASSWORD_DEFAULT)
-            'passwordHash' => 'PASTE_HASH_FOR_ACCOUNT_3',
+            'passwordHash' => '$2y$12$mFaYLqGEZz6ZYdnzo.xkoelABpMVqYlCY.YdPZ6fwoy1y30KGFO.m',
         ],
     ];
 }

@@ -8,12 +8,12 @@ Simple PHP & Bootstrap 5 court booking web application for the Polytechnic Sport
 - **Class:** DIT4B_SW4_G1
 - **Academic Session:** Session II : 2026/2027
 
-## Test Accounts
+## Test Accounts (Made-up Credentials)
 | No | Name | Email | Password |
-|----|------|-------|----------|
-| 1 | Ali Ahmad | ali.ahmad@courtbook.edu.my | AliCourt#2026 |
-| 2 | Siti Nur | siti.nur@courtbook.edu.my | SitiCourt#2026 |
-| 3 | Rajan Kumar | rajan.kumar@courtbook.edu.my | RajanCourt#2026 |
+| :--- | :--- | :--- | :--- |
+| 1 | Aiman Hakim | `student1@courtbook.test` | `CourtPass101!` |
+| 2 | Nurul Izzah | `student2@courtbook.test` | `CourtPass202!` |
+| 3 | Danish Irfan | `student3@courtbook.test` | `CourtPass303!` |
 
 ## Setup
 1. Place this folder inside `htdocs/` (XAMPP) or `www/` (Laragon).
