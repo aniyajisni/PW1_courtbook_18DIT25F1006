@@ -1,6 +1,3 @@
-php -r "echo password_hash('AliCourt#2026', PASSWORD_DEFAULT) . PHP_EOL;"
-php -r "echo password_hash('SitiCourt#2026', PASSWORD_DEFAULT) . PHP_EOL;"
-php -r "echo password_hash('RajanCourt#2026', PASSWORD_DEFAULT) . PHP_EOL;"
 <?php
 /*
  * Full Name: [Your Full Name]
